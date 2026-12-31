@@ -270,12 +270,12 @@ $("bimg").addEventListener("click",()=>{
 
 // 카드 저장: 지금 보이는 면을 이미지로
 async function render(){
-  const S=3, M=30, c=document.createElement("canvas"); c.width=(311+M*2)*S; c.height=(530+M*2)*S;
-  const g=c.getContext("2d"); g.scale(S,S); g.fillStyle="#fffdf4"; g.fillRect(0,0,371,590); g.translate(M,M);
+  const S=3, c=document.createElement("canvas"); c.width=311*S; c.height=530*S;
+  const g=c.getContext("2d"); g.scale(S,S);
   const back=$("card").classList.contains("on");
   const rect=()=>{ g.beginPath(); g.moveTo(20,0); g.arcTo(311,0,311,530,20); g.arcTo(311,530,0,530,20); g.arcTo(0,530,0,0,20); g.arcTo(0,0,311,0,20); g.closePath(); };
   const grad=(y0,y1,a,b)=>{ const l=g.createLinearGradient(0,y0,0,y1); l.addColorStop(0,a); l.addColorStop(1,b); return l; };
-  g.save(); g.shadowColor="#fb9797"; g.shadowBlur=26*S; g.fillStyle=back?"#fff":grad(0,530,"#ff4245","#fb9797"); rect(); g.fill(); g.restore();
+  g.fillStyle=back?"#fff":grad(0,530,"#ff4245","#fb9797"); rect(); g.fill();
   await document.fonts.ready;
   const text=(t,x,y,font,color="#4a2004",align="center",box=1.5)=>{
     const size=parseFloat(font.match(/([\d.]+)px/)[1]);
