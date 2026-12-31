@@ -22,6 +22,10 @@ html,body{background:#fffdf4;color:#4a2004;overflow-x:hidden;-webkit-text-size-a
 #name{position:absolute;left:90px;top:873px;width:221px;padding:0 32px;height:40px;border:0;background:transparent;outline:0;text-align:center;font:16px Gyun,sans-serif;color:#4a2004}
 #name::placeholder{color:rgba(74,32,4,.4)}
 #go{position:absolute;left:280px;top:877px;width:30px;height:30px;border:0;border-radius:50%;background:#ff4245;color:#fff;font-size:16px;cursor:pointer}
+#s2{background:none}
+#s2 .bar{left:-600px;width:1593px}
+body.two .wrap{overflow:visible}
+body.two{background:radial-gradient(ellipse at 50% 50%,#fff,#fffdf4) fixed}
 .mid{position:absolute;left:0;width:393px;height:576px}
 .card{position:absolute;left:40px;top:0;width:311px;height:530px;perspective:1200px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s}
@@ -226,9 +230,12 @@ function fireworks(){
 
 function fit(){
   const vw=document.documentElement.clientWidth, vh=window.innerHeight;
-  const s=Math.min(vw/393, 1.15);
-  let h=1088;
-  if(screen===2){ h=Math.max(vh/s, 118+576+40); $("s2").style.height=h+"px"; $("mid").style.top=(h-576)/2+"px"; }
+  let s=Math.min(vw/393, 1.15), h=1088;
+  if(screen===2){
+    // 피그마 393×943 화면의 비율 그대로. 화면이 낮으면 전체를 함께 줄임 (최소 80%)
+    s=Math.max(Math.min(s, vh/943), s*.8);
+    h=Math.max(943, vh/s); $("s2").style.height=h+"px"; $("mid").style.top=179+(h-943)/2+"px";
+  }
   $("wrap").style.width=393*s+"px"; $("wrap").style.height=h*s+"px";
   for(const el of [$("s1"),$("s2")]) el.style.transform=`scale(${s})`;
 }
@@ -257,7 +264,7 @@ $("form").addEventListener("submit",async e=>{
   const img=$("photo").querySelector("img"); img.src=card.p; img.style.objectPosition=card.pos;
   $("name").blur();
   $("hello").textContent=n+" 님께"; $("to").textContent=given(n);
-  screen=2; $("s1").hidden=true; $("s2").hidden=false; scrollTo(0,0); fit(); fireworks();
+  screen=2; document.body.classList.add("two"); $("s1").hidden=true; $("s2").hidden=false; scrollTo(0,0); fit(); fireworks();
 });
 
 const flip=()=>$("card").classList.toggle("on");
